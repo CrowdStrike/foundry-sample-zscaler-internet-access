@@ -79,9 +79,9 @@ When you install this app, you will be prompted for app configuration. Your conf
 
 The workflow serves as the main execution engine of the application, orchestrates the automated process of pulling high-confidence malicious URLs from Falcon Intelligence, looking them up in Zscaler to check categorization, filtering uncategorized/unknown URLs, and pushing them to a custom ZIA URL category for inline blocking. During each iteration, it writes a summary record to LogScale that can be leveraged to create NG-SIEM dashboards and alerts for monitoring synchronization status.
 
-The records written to LogScale by the app can be fetched as shown below from NG SIEM.
+The records written to Falcon LogScale by the app can be fetched from Falcon Next-Gen SIEM, as shown below.
 
-![NGSIEM advanced event search](images/ngsiemSearch.png)
+![Falcon Next-Gen SIEM advanced event search](images/ngsiemSearch.png)
 
 ## Usage
 
