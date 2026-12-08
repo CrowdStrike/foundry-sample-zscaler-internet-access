@@ -25,6 +25,15 @@ This app illustrates the following functionality amongst other components:
     * Push IOCs to Zscaler Internet Access (ZIA)
 * **Workflow templates.** Orchestrates the automated process of pulling high-confidence malicious URLs from Falcon Intelligence, looking them up in Zscaler to check categorization, filtering uncategorized/unknown URLs, and pushing them to a custom ZIA URL category for inline blocking.
 
+## Prerequisites
+
+* **Falcon Foundry, Falcon Insight, Falcon Next-Gen SIEM, or Charlotte Agentic SOAR.** Any one of these [lets you install Falcon Foundry apps](https://docs.crowdstrike.com/access?ft:originId=y3b1305d). The base [execution entitlement tier](https://docs.crowdstrike.com/access?ft:originId=oe5fed33) includes 10,000 action executions a month.
+* **Falcon Intelligence.** The app pulls its high-confidence malicious URLs from Falcon Intelligence indicators.
+* **Falcon Next-Gen SIEM.** The workflow writes a summary record to Falcon LogScale on each iteration, which you search from Falcon Next-Gen SIEM.
+* **Zscaler Internet Access.** You need ZIA Cloud Service API credentials (host, client ID, client secret, and token URL) to enter at install time, and a custom URL category for the blocked URLs. See [Install App Configuration](#install-app-configuration). Falcon must be able to reach your Zscaler cloud's API over HTTPS.
+* **Scopes.** The app asks for `falconx-indicators:read` to query Falcon Intelligence indicators, `api-integrations:read` and `api-integrations:write` to call the ZIA API through its integration, `workflow:read` and `workflow:write` for its workflow and actions, and `app-logs:read` and `app-logs:write` for the records the workflow writes to Falcon LogScale.
+* **Roles.** Installing needs App User, App Developer, or Falcon Administrator. The app defines no roles of its own, so anyone in your CID can run its workflow once it's installed.
+
 ## Add an OAuth scope (if required)
 
 Some identity providers require a scope for the OAuth 2.0 client credentials flow. Microsoft Entra ID is one of them. If yours does, add the scope to the app before you install it, because the install screen only lets you select scopes that are already defined in the app.
