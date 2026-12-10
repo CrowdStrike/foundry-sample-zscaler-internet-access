@@ -14,6 +14,16 @@ test.describe('Zscaler Internet Access - E2E Tests', () => {
     await workflowsPage.verifyWorkflowRenders('Falcon-Zscaler Integration');
   });
 
+  test('should execute "Falcon-Zscaler Integration" workflow to completion', async ({ workflowsPage }) => {
+    // Pulls Falcon Intelligence URL indicators, looks them up in ZIA, pushes uncategorized ones
+    // to the configured URL category, and writes a summary record to the app's log repo
+    test.setTimeout(420000);
+
+    await workflowsPage.navigateToWorkflows();
+    await workflowsPage.executeAndVerifyWorkflow('Falcon-Zscaler Integration');
+    await workflowsPage.verifyWorkflowExecutionCompleted(300000);
+  });
+
   test('should verify Zscaler API integration actions are available in workflow builder', async ({ page, workflowsPage }) => {
     await workflowsPage.navigateToWorkflows();
     await workflowsPage.createNewWorkflow();
